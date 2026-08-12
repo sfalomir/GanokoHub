@@ -13,19 +13,15 @@
   onMount(() => app.init());
 
   const path = $derived(app.route.split('?')[0] || '/');
+  const currentUser = $derived(app.user);
 </script>
 
 {#if app.isInitializing}
   <div class="min-h-screen bg-slate-950 flex items-center justify-center">
     <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
   </div>
-{:else if !app.user && app.isAuthReady}
-  <OnboardingView
-    onComplete={(profile) => {
-      app.user = profile;
-      void app.refreshData();
-    }}
-  />
+{:else if !currentUser}
+  <OnboardingView />
 {:else}
   <div class="min-h-screen pb-20 md:pb-0 md:pl-20">
     <Navigation />
@@ -41,7 +37,7 @@
       {:else if path === '/attendance'}
         <AttendanceView />
       {:else if path === '/admin'}
-        {#if app.user?.role === 'coach'}
+        {#if currentUser.role === 'coach'}
           <AdminView />
         {:else}
           <HomeView />

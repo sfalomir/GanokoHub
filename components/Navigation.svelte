@@ -15,6 +15,12 @@
   function isActive(to: string) {
     return app.route === to || (to !== '/' && app.route.startsWith(to));
   }
+
+  async function handleLogout() {
+    await signOut();
+    await app.applySession(null);
+    app.setRoute('/');
+  }
 </script>
 
 <nav class="fixed bottom-0 left-0 w-full bg-slate-900 border-t border-slate-800 flex justify-around items-center p-2 z-50 md:top-0 md:bottom-auto md:flex-col md:w-20 md:h-full md:border-r md:border-t-0">
@@ -40,7 +46,7 @@
     {/each}
     <button
       type="button"
-      onclick={() => void signOut()}
+      onclick={() => void handleLogout()}
       class="flex flex-col items-center p-2 rounded-xl text-slate-400 hover:text-red-500 transition-all duration-200 md:mt-auto md:mb-4"
     >
       <LogOut class="w-6 h-6" />
