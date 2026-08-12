@@ -5,10 +5,11 @@ alwaysApply: true
 
 # GanokoHub
 
-- Stack: React 19 + Vite + TypeScript + Supabase + Gemini.
-- Raíz del proyecto = workspace root (no hay carpeta anidada de app).
+- Stack: **Svelte 5** + Vite + TypeScript + Supabase + Gemini.
+- Raíz del proyecto = workspace root.
 - Dev en `http://localhost:3000` (`npm run dev`).
-- Auth y datos: Supabase (`lib/supabase.ts`). Schema en `supabase/migrations/`.
-- Secrets solo en `.env.local` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`). Nunca commitear secrets.
-- Dominio del producto: box CrossFit (coach/athlete, WOD, scores, PRs, comunidad, asistencia).
-- Código simple y minimalista. Respuestas al usuario en español.
+- Auth y datos: Supabase (`lib/supabase.ts`, estado en `lib/app.svelte.ts`).
+- UI: componentes `.svelte` en `components/` y `views/`.
+- Secrets solo en `.env.local`. Nunca commitear secrets.
+- Dominio: box CrossFit (coach/athlete, WOD, scores, PRs, comunidad, asistencia).
+- Código simple. Respuestas en español.

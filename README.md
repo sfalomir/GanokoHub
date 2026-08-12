@@ -2,7 +2,7 @@
 
 App del box: WOD del día, scoreboard, PRs, comunidad, asistencia y panel de coach.
 
-Stack: **React + Vite + TypeScript + Supabase + Gemini**.
+Stack: **Svelte 5 + Vite + TypeScript + Supabase + Gemini**.
 
 ## Requisitos
 
