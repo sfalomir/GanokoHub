@@ -1,0 +1,7 @@
+{
+  "name": "BoxHub - Ganoko",
+  "description": "A comprehensive CrossFit community platform for tracking WODs, PRs, daily scoreboards, attendance, and administrative management with AI-powered image editing.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,14 @@
+---
+description: Convenciones del proyecto GanokoHub / BoxHub
+alwaysApply: true
+---
+
+# GanokoHub
+
+- Stack: React 19 + Vite + TypeScript + Supabase + Gemini.
+- Raíz del proyecto = workspace root (no hay carpeta anidada de app).
+- Dev en `http://localhost:3000` (`npm run dev`).
+- Auth y datos: Supabase (`lib/supabase.ts`). Schema en `supabase/migrations/`.
+- Secrets solo en `.env.local` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `GEMINI_API_KEY`). Nunca commitear secrets.
+- Dominio del producto: box CrossFit (coach/athlete, WOD, scores, PRs, comunidad, asistencia).
+- Código simple y minimalista. Respuestas al usuario en español.
